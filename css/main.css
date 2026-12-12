@@ -222,10 +222,6 @@ body {
 	padding-left: 25px;
 }
 
-.header_section .nav_container {
-	margin: 0 auto;
-}
-
 .navbar-brand-item {
 	display: flex;
 	align-items: center;
@@ -358,18 +354,6 @@ body {
 /* 
     For the Style-guide -------------------
 */
-.headingLogo-nav {
-	display: inline-block;
-	vertical-align: middle;
-	margin-right: 1rem;
-}
-
-.header-nav {
-	position: sticky;
-	top: 0px;
-	background: #E97A7A;
-}
-
 nav {
 	margin-left: 1rem;
 	margin-top: 1rem;
@@ -505,11 +489,11 @@ nav {
     height: 85vh;
     display: flex;
 }
-.intro-gallery-card-set1{
+.intro-gallery-card-set1 {
     width: 20%;
     transition: 1s;
 }
-.intro-gallery-card-set{
+.intro-gallery-card-set {
     width: 20%;
 }
 .intro-gallery-slider img{
@@ -520,7 +504,7 @@ nav {
 .intro-gallery-slider input{
     display: none;
 }
-.intro-gallery-card-set{
+.intro-gallery-card-set {
     transition: 2s;
 }
 
@@ -703,14 +687,13 @@ nav {
 }
 
 .button1::after { background-image: url("../img/index/UXDesign.png"); }
-.button2::after { background-image: url("../img/index/GameDesign.png"); }
+.button2::after,
+.button9::after { background-image: url("../img/index/GameDesign.png"); }
 .button3::after { background-image: url("../img/index/VisualDesign.png"); }
 .button4::after { background-image: url("../img/index/audu.png"); }
 .button5::after { background-image: url("../img/index/sfulib2.png"); }
-.button6::after { background-image: url("../img/index/PotBot.png"); }
 .button7::after { background-image: url("../img/project4.png"); }
 .button8::after { background-image: url("../img/project3.png"); }
-.button9::after { background-image: url("../img/index/PotBot.png"); }
 .button10::after { background-image: url("../img/thesunside/project2.png"); }
 .button11::after { background-image: url("../img/index/VisualDesign.png"); }
 
@@ -744,9 +727,6 @@ nav {
 
 
 /* Styling for the navigation button */
-.inputLab-nav {
-	font-family: "Playfair Display", "Playfair Display Black", "Playfair Display ExtraBold", "Playfair Display Medium", "Playfair Display SemiBold", Cambria, "serif";
-}
 .imgLink-nav {
 	-webkit-transition: all 0.2s ease-out;
 	transition: all 0.2s ease-out;
@@ -773,14 +753,30 @@ nav {
 
 
 .projects_intro {
-    padding-top: 25vh;
-    padding-bottom: 30vh;
-	text-align: center;
-	justify-content: center;
+    /* 从视口中心向上微调，内容较长时允许区块自然增高 */
+    --lift: clamp(24px, 4vh, 56px);
+    --intro-padding: 6rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    box-sizing: border-box;
+    min-height: 100vh;
+    min-height: 100svh;
+    padding-block: var(--intro-padding) calc(var(--intro-padding) + 2 * var(--lift));
 }
+
+.projects_intro > :first-child {
+    margin-top: 0;
+}
+
+.projects_intro > :last-child {
+    margin-bottom: 0;
+}
+
 .projects_intro p {
-	width: 60%;
-    display: inline-block;
+    width: 60%;
 }
 
 .detail-gallery{
@@ -846,11 +842,6 @@ nav {
     width: 100%;
     text-align: center;
     margin-top: 1vh;
-}
-
-.intro_inf{
-    margin-top: 20vh;
-    margin-bottom: 15vh;
 }
 
 .projectsList_container {
@@ -943,30 +934,6 @@ nav {
 	        flex: 1;
 }
 
-.workshop-gallery {
-	display: flex;
-    flex-direction: row;
-    justify-content: center;
-    align-items: center;
-    margin-top: 5vh;
-	padding-top: 25vh;
-	padding-bottom: 30vh;
-}
-.workshop-widgets{
-    display: flex;
-    flex-direction: column;
-}
-.workshop-gallery steam-workshop{
-    width: 70vh;
-    margin-left: 1em;
-    margin-bottom: 1em;
-}
-.workshop-gallery steam-workshop a:hover{
-    background: #F2BAC9;
-	color: #CD2020;
-    text-decoration-line: none;
-}
-
 .bio-img {
 	width: 50%;
 	display: block;
@@ -996,23 +963,6 @@ nav {
 
 .about_intro p {
 	width: 90%;
-}
-
-.colourCard_container {
-	display: -webkit-box;
-	display: -ms-flexbox;
-	display: flex;
-	-ms-flex-wrap: wrap;
-	flex-wrap: wrap;
-}
-
-.colourCard_container div {
-	width: 16.66%;
-}
-
-.cartCard {
-	margin-top: 1rem;
-	margin-bottom: 1rem;
 }
 
 footer {
@@ -1237,19 +1187,6 @@ footer {
 }
 
 @media screen and (max-width: 1200px) {
-    
-    .workshop-gallery{
-        display: flex; 
-        flex-direction: column-reverse;
-        justify-content: center;
-    }
-    .workshop-gallery{
-        margin-left: 0;
-    }
-    .workshop-gallery steam-workshop{
-        margin-left: 0;
-        width: 100%;
-    }
     .about_intro{
         margin-bottom: 3vh;
     }
@@ -1380,6 +1317,164 @@ footer {
         margin-left: 0;
         margin-right: 0;
     }
+
+    h1 {
+        font-size: clamp(1.75rem, 7vw, 2.4rem);
+        line-height: 1.2;
+        overflow-wrap: anywhere;
+    }
+
+    .projects_inf h1 {
+        font-size: clamp(1.75rem, 7vw, 2.4rem) !important;
+    }
+
+    h2 {
+        margin-top: 3rem;
+        font-size: clamp(1.4rem, 6vw, 2rem);
+    }
+
+    h3 {
+        font-size: 1.15rem;
+    }
+
+    p {
+        width: 100%;
+        max-width: 65ch;
+        font-size: 1rem;
+        line-height: 1.65;
+    }
+
+    img,
+    video,
+    iframe {
+        max-width: 100%;
+    }
+
+    .header_section .container-fluid {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 0.5rem;
+    }
+
+    .navbar-brand-item span {
+        font-size: 1.35rem;
+    }
+
+    .navbar-links {
+        width: 100%;
+        margin-left: 0;
+    }
+
+    .overlay-content {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 0.25rem;
+    }
+
+    .navbar-subtitle {
+        flex-wrap: wrap;
+        justify-content: center;
+        margin: 0;
+    }
+
+    .navbar-links a,
+    .navbar-subtitle a {
+        padding: 0.4rem;
+        margin: 0;
+        font-size: 0.9rem;
+    }
+
+    .dropdown-item {
+        max-width: calc(100vw - 2rem);
+    }
+
+    .projects_intro {
+        --lift: 2svh;
+        --intro-padding: 9rem;
+        padding-inline: 1.25rem;
+    }
+
+    .projects_intro p,
+    .projects_inf p,
+    .about_intro p {
+        width: 100%;
+    }
+
+    .projectsList_container {
+        margin: 0;
+        padding: 2rem 1rem;
+        gap: 1rem;
+    }
+
+    .projectsList_container div {
+        margin-right: 0;
+    }
+
+    .intro-gallery-card-about,
+    .intro-gallery-card-video {
+        height: 55svh;
+        min-height: 18rem;
+    }
+
+    .intro-gallery-card-about img {
+        object-fit: cover;
+    }
+
+    .intro-gallery-slider,
+    .intro-gallery-sub,
+    .intro-gallery-slider img {
+        height: 55svh;
+        min-height: 18rem;
+    }
+
+    .navigation-manual,
+    .navigation-auto {
+        width: 100%;
+        margin-top: calc(55svh - 2rem);
+    }
+
+    .manual-btn:not(:last-child),
+    .navigation-auto div:not(:last-child) {
+        margin-right: 0.75rem;
+    }
+
+    .button-container {
+        height: auto;
+        margin: 8vh 0;
+    }
+
+    .button-item {
+        min-height: 28vh;
+        margin: 0.5rem 0;
+    }
+
+    .about-gallery {
+        margin: 4rem 1rem;
+        padding: 2rem 0;
+    }
+
+    .bio-img {
+        width: min(100%, 24rem);
+    }
+
+    .detail-gallery {
+        padding-left: 1rem !important;
+        padding-right: 1rem !important;
+    }
+
+    .product-img-card {
+        height: auto;
+        min-height: 0;
+    }
+
+    .product-img-card img {
+        height: auto;
+        object-fit: contain;
+    }
+
+    .footer-nav {
+        gap: 1rem;
+    }
     
     .header_section .container-fluid {
         padding-right: 0px;
@@ -1394,8 +1489,17 @@ footer {
     }
     
     .styleGuide-header-nav {
-		display: none;
-	}
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        position: static;
+        gap: 0.25rem;
+    }
+
+    .styleGuide-header-nav .nav_but {
+        flex: 1 1 40%;
+        padding: 0.5rem;
+    }
 
 
     /* 让按钮容器变成垂直堆叠 */

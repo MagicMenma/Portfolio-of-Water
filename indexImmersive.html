@@ -1,9 +1,8 @@
 <!DOCTYPE html>
 <html lang="en">
     <head>
-        <meta charset="utf-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <title>SFU SIAT Booking System - UX Design</title>
+        <title>Walter Xu - The Art of Webcraft</title>
         <link href="css/main.css" rel="stylesheet">
         <style>
         body {
@@ -16,8 +15,8 @@
         </style>
         <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.0/jquery.min.js" integrity="sha512-3gJwYpMe3QewGELv8k/BX9vcqhryRdzRMxVfq6ngyWXwo03GFEzjsUm8Q7RZcHPHksttq7/GFoxjCVUjkjvPdw==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
         <script src="https://cdnjs.cloudflare.com/ajax/libs/scrollify/1.0.21/jquery.scrollify.min.js" integrity="sha512-UyX8JsMsNRW1cYl8BoxpcamonpwU2y7mSTsN0Z52plp7oKo1u92Xqfpv6lOlTyH3yiMXK+gU1jw0DVCsPTfKew==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
-        <script src="https://www.youtube.com/iframe_api"></script>
         <script src="js/script.js"></script>
+        <script src="js/refresh.js"></script>
     </head>
 
     <body>
@@ -35,20 +34,11 @@
                 </div>
                 <div class="navbar-subtitle">  
                     <p> > </p>
-                    <div class="nav-dropdown">
-                        <a href="">UX Design ▾</a> 
-                        <ul class="dropdown-item">
-                            <li><a href="audu.html">AUDU</a></li>
-                            <li><a href="siatbooking.html">SIAT Booking</a></li>
-                            <li><a href="potbot.html">PotBot</a></li>
-                        </ul>
-                    </div>
-                    <p> > </p>
-                    <a href="siatbooking.html">SIAT Booking</a> 
+                    <a href="indexVisual.html">Immersive Design</a> 
                 </div>
                 <div class="navbar-links">
                     <div id="myNav" class="overlay">
-                        <div class="overlay-content">
+                        <div class="overlay-content"> 
                             <div class="nav-dropdown">
                                 <a href="">HIGHLIGHTS ▾</a> 
                                 <ul class="dropdown-item">
@@ -63,7 +53,7 @@
                                 <ul class="dropdown-item">
                                     <li><a href="indexUX.html">UX</a></li>
                                     <li><a href="indexGame.html">Game</a></li>
-                                    <li><a href="indexVisual.html">Visual</a></li>
+                                    <li><a href="indexImmersive.html">Immersive</a></li>
                                 </ul>
                             </div>
                             <a href="gallery.html">GALLERY</a>
@@ -73,7 +63,7 @@
                 </div>
             </div>
         </header>
-    
+
         <div class="rose-container">
             <div class="rose-set">
                 <div><img src="img/rose/1.png" alt="rose"></div>
@@ -86,8 +76,20 @@
 
         <div class="scrollPart">
             <div class="intro-gallery">
-                <div class="intro-gallery-card-about">
-                    <img class="intro-gallery-img" src="img/index/sfulib.png" alt="intro-gallery">
+                <div class="intro-gallery-card">
+                    <div class="intro-half-container">
+                        <div class="intro-halfL">
+                            <div class="fix-text">Hi! I'm</div>
+                            <div class="fix-text">Walter Xu</div>
+                            <div class="text-combination">
+                                <div class="dynamic-text">...</div>
+                            </div>
+                        </div>
+                        <div class="intro-halfR">
+                            <script type="module" src="js/3D.js"></script>
+                            <div id="scene-container"></div>
+                        </div>
+                    </div>
                 </div>
             </div>
         </div>
@@ -95,53 +97,31 @@
         <div class="porjects-gallery">
             <div class="scrollPart">
                 <div class="projects_intro">
-                    <h1 style="margin-bottom: 5vh; padding-top: 5vh; color: #E97A7A; font-style: italic; font-size: 30pt;">PotBot - Interaction Design Methods</h1>
-                    <p>PotBot is an artificial intelligence-powered hot pot generator, meticulously designed for our partner, <strong>Big Way Hot Pot</strong>. This cutting-edge solution addresses the challenges faced by their clientele by leveraging standardized interaction design methodologies. Our in-depth analysis of Big Way Hot Pot allowed us to reframed the design issues from an interaction design perspective. By doing so, we have crafted <strong>a innovative digital solution</strong> that represents <strong>a strategic amalgamation of AI technology and user-centered design</strong>.</p>
-                    <p><strong>Instructor:</strong> Herbert H. Tsang</p>
-                    <p><strong>Team Members:</strong><br>
-                        <strong>Walter Xu ( Research Lead / Prototype Lead/ Ideator )</strong><br>
-                        Anson Lin ( Researcher / Prototype )<br> 
-                        Clayton Lam ( Researcher / Studies Lead )<br>
-                        Meishan Dong ( Ideator )</p>
-                    <p><strong>Time:</strong> 8 weeks (June - August 2023)</p>
+                    <h1 style="margin-bottom: 5vh; color: #E97A7A; font-style: italic; font-size: 36pt;">Designed with Elegance</h1>
+                    <p style="font-size: 14pt; line-height: 1.5;">More than just designs - they are a statement.<br> Each one is a masterpiece, a delightfully ingenious piece that has been carefully crafted.</p>
                 </div>
             </div>
-        
+
             <div class="scrollPart">
-                <div class="detail-gallery">
-                    <div class="projects_inf">
-                        <h1>What is Big Way</h1>
-                        <p>The SIAT Equipment Booking system, created by the IT team <strong>over 20 years ago</strong>, serves the specific needs of SIAT students. As the library prioritizes other resources, this system was designed to move away from paper-based borrowing and primarily functions as a tracking tool to ensure sufficient equipment availability for students.</p>
-
-                        <p>However, <strong>several usability issues were found</strong> due to it being an external system. In response, the library is redesigning the system and highly values the feedback from students. Consequently, the library invited us to conduct a comprehensive study of the system, using the data we gathered to inform and enhance the redesign process.</p>
-                    </div>
-                    <div class="product-img-card">
-                        <img class="product-img" src="img/bigway/icon.png">
-                        <p>Previous Interface Design</p>
-                    </div>
-                </div>
-            </div>
-        
-            
-
-
-            
-
-
-
-
-
-        
-            <div class="scrollPart">
-                <div class="projects_intro">
-                    <h1>Reflection</h1>
-                    <p>Games can be effective in enhancing interpersonal interactions and promoting meaningful relationships. However, careful consideration must be given to the gameplay and settings to avoid total immersion of participants in the simulated environment.</p>
-                    <p>It is crucial that the role of machines does not dominate and that game mechanics prioritize collaboration, communication, physical interaction and multi-player participation to achieve the goal of enhancing human interaction.</p>
-                    <p>I believe that in the future of the game industry, aspects related to the use of digital media to enhance human-computer interaction will become increasingly sophisticated. Further research and projects based on these foundations will undoubtedly advance the field.</p>
+                <div class="button-container" style="margin-bottom: 30%;">
+                    <a href="thesunset.html" class="button-item button10">
+                        <h1 class="button-text">BrantPole</h1>
+                        <h4 style="color: #2F2F2F;">Immersive Design Leader, 3D Model Lead, Researcher</h4>
+                        <p style="color: #2F2F2F;">Unreal Engine, Blender</p>
+                    </a>
+                    <a href="iwantyou.html" class="button-item button11">
+                        <h1 class="button-text">I Want You - Motion Graphic Animation</h1>
+                        <h4 class="heading4">Solo Project</h4>
+                        <p>After Effect, Photoshop</p>
+                    </a>
+                    <a href="boat.html" class="button-item button7">
+                        <h1 class="button-text">Boat - Virtual Reality Horror Game</h1>
+                        <h4>Project Leader, Environment / Development / Asset Lead</h4>
+                        <p>Unity XR</p>
+                    </a>
                 </div>
             </div>
         </div>
-    
     </body>
     <footer>
         <div class="scrollPart">

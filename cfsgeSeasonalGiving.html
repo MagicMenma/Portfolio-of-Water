@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CFSGE Seasonal Giving Program - UX Design</title>
+    <link href="css/main.css" rel="stylesheet">
+    <style>
+        body {
+            background-image: url('img/rose.png');
+            background-size: 90% auto;
+            background-repeat: no-repeat;
+            background-attachment: fixed;
+            background-position: right bottom;
+        }
+
+        .project-placeholder {
+            min-height: 18rem;
+            padding: 2rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-sizing: border-box;
+            background: rgba(242, 186, 201, 0.25);
+            border: 1px dashed #E97A7A;
+            color: #2F2F2F;
+            text-align: center;
+        }
+
+        .project-placeholder p {
+            width: 100%;
+            margin: 0;
+        }
+
+        #final-solution {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100svh;
+            box-sizing: border-box;
+            padding: 6rem 1.25rem 3rem;
+        }
+
+        #final-solution img {
+            max-width: 100%;
+            height: auto;
+        }
+
+        .prototype-action {
+            display: flex;
+            align-items: center;
+            gap: clamp(6px, 2vw, 16px);
+            max-width: 100%;
+            text-align: center;
+        }
+
+        .prototype-action span {
+            color: #E97A7A;
+            font-family: "Javanese Text", "Noto Sans Javanese", "Microsoft Himalaya", "Noto Serif Tibetan", serif;
+            font-size: clamp(1rem, 4vw, 2rem);
+            line-height: 1;
+            white-space: nowrap;
+            user-select: none;
+        }
+
+        #final-solution a {
+            padding: 0.75rem 1rem;
+            background: #E97A7A;
+            color: #fff;
+        }
+
+        #final-solution a:hover,
+        #final-solution a:focus-visible {
+            background: #F2BAC9;
+            color: #CD2020;
+        }
+    </style>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.0/jquery.min.js" integrity="sha512-3gJwYpMe3QewGELv8k/BX9vcqhryRdzRMxVfq6ngyWXwo03GFEzjsUm8Q7RZcHPHksttq7/GFoxjCVUjkjvPdw==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/scrollify/1.0.21/jquery.scrollify.min.js" integrity="sha512-UyX8JsMsNRW1cYl8BoxpcamonpwU2y7mSTsN0Z52plp7oKo1u92Xqfpv6lOlTyH3yiMXK+gU1jw0DVCsPTfKew==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+    <script src="js/script.js"></script>
+</head>
+
+<body>
+    <header class="header_section">
+        <div class="container-fluid">
+            <div class="navbar-brand">
+                <a class="navbar-brand-item" href="index.html">
+                    <div class="navbar-brand-item-text"><span>Walter Xu</span></div>
+                    <div class="navbar-brand-item-icon"><img src="img/1_2.png" alt="Logo"></div>
+                </a>
+            </div>
+            <div class="navbar-subtitle">
+                <p aria-hidden="true">&gt;</p>
+                <div class="nav-dropdown">
+                    <a href="indexUX.html">UX Design ▾</a>
+                    <ul class="dropdown-item">
+                        <li><a href="audu.html">AUDU</a></li>
+                        <li><a href="siatbooking.html">SIAT Booking</a></li>
+                        <li><a href="cfsgESeasonalGiving.html" aria-current="page">CFSGE Seasonal Giving</a></li>
+                    </ul>
+                </div>
+                <p aria-hidden="true">&gt;</p>
+                <a href="cfsgESeasonalGiving.html" aria-current="page">CFSGE Seasonal Giving</a>
+            </div>
+            <div class="navbar-links">
+                <div class="overlay">
+                    <div class="overlay-content">
+                        <div class="nav-dropdown">
+                            <a href="">HIGHLIGHTS ▾</a>
+                            <ul class="dropdown-item">
+                                <li><a href="boat.html">Boat</a></li>
+                                <li><a href="burdenWalker.html">Burden Walker</a></li>
+                                <li><a href="audu.html">AUDU</a></li>
+                                <li><a href="thesunset.html">The Sunset</a></li>
+                            </ul>
+                        </div>
+                        <div class="nav-dropdown">
+                            <a href="">DISCIPLINES ▾</a>
+                            <ul class="dropdown-item">
+                                <li><a href="indexUX.html">UX</a></li>
+                                <li><a href="indexGame.html">Game</a></li>
+                                <li><a href="indexImmersive.html">Immersive</a></li>
+                            </ul>
+                        </div>
+                        <a href="gallery.html">GALLERY</a>
+                        <a href="about.html">ABOUT</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <div class="rose-container" aria-hidden="true">
+        <div class="rose-set">
+            <div><img src="img/rose/1.png" alt=""></div>
+            <div><img src="img/rose/2.png" alt=""></div>
+            <div><img src="img/rose/3.png" alt=""></div>
+            <div><img src="img/rose/4.png" alt=""></div>
+            <div><img src="img/rose/5.png" alt=""></div>
+        </div>
+    </div>
+
+    <div class="scrollPart">
+        <div class="intro-gallery">
+            <div class="intro-gallery-card-about">
+                <img class="intro-gallery-img" src="img/cfsge/Main1.png" alt="intro-gallery">
+            </div>
+        </div>
+    </div>
+
+    <main class="porjects-gallery">
+        <div class="scrollPart" id="intro">
+            <div class="projects_intro">
+                <h1 style="margin-bottom: 5vh; color: #E97A7A; font-style: italic; font-size: 30pt;">CFSGE Seasonal Giving Program - UX Design</h1>
+                <p>During our work with the <a href="https://cfsgefoundation.ca/" target="_blank" rel="noopener"><strong>Child and Family Services of Grand Erie Foundation (CFSGE)</strong></a>, donors told us they received a thank-you but rarely heard how their gifts helped local families. Our team at Wilfrid Laurier University designed <strong>Seasonal Giving</strong>, a program that lets donors support different projects each season without committing to monthly donations. At the same time, we explored a new way to give back to donors by offering them a <strong>free NFC coin</strong> as a keepsake. A single tap of the coin against their phone opens the project page, where donors can listen to short audio stories from the families they helped.</p>
+                <p><strong>Instructor:</strong> John E. Muñoz</p>
+                <p><strong>Team Members:</strong><br>
+                    <strong>Walter Xu ( UX Product Designer / Prototype Lead)</strong><br>
+                    Si Zhang ( Project Manager )<br> 
+                    Rahma Nyari ( User Research Lead )<br>
+                    Yulian Liu ( Researcher )<br>
+                    Congxi Dong ( Researcher )</p>
+                <p><strong>Time:</strong> 10 weeks (Sep - Dec 2026)</p>
+            </div>
+        </div>
+        
+
+        <div class="scrollPart" id="final-solution" style="gap: 30px;">
+            <img src="img/cfsge/PrototypeSample.png" alt="Seasonal Giving mobile prototype screens" style="width: 850px;">
+            <div class="prototype-action">
+                <span aria-hidden="true">꧁༺</span>
+                <a href="https://magicmenma.github.io/CFSGE-Seasonal-Giving/#welcome" target="_blank" rel="noopener">Try Interactive Prototype</a>
+                <span aria-hidden="true">༻꧂</span>
+            </div>
+        </div>
+        
+
+        <div class="scrollPart">
+            <div class="projects_intro">
+                <h1>Project Overview &amp; Client Context</h1>
+
+                <p>CFSGE Foundation sent out fundraising appeals throughout the year, yet many supporters gave just once a year. Its monthly giving page had attracted no sign-ups. We wanted to understand what might bring <strong>occasional donors</strong> back.</p>
+                
+                <p>Drawing on our interviews and survey responses, we created <strong>Jane</strong>, a composite persona representing a long-time supporter in Ontario. Jane gives when a specific need catches her attention and her budget allows. By the time the next appeal arrives, she still doesn’t know how the last project turned out.</p>
+                
+                <p><strong>How might we help donors like Jane follow a project from start to finish, even when they’re not ready to give again?</strong></p>
+            </div>
+        </div>
+
+
+        <!-- 3. Individual work, separated from shared team outputs -->
+        <div class="scrollPart" id="role-contributions">
+            <div class="detail-gallery">
+                <div class="projects_inf">
+                    <h2>Your role &amp; individual contributions</h2>
+                    <p><strong>My responsibilities:</strong> [List your ownership areas.]</p>
+                    <p><strong>My tasks and tools:</strong> [Name the work you personally completed and tools used.]</p>
+                    <p><strong>Key UX contributions:</strong> [Explain your most significant contribution and its effect.]</p>
+                    <p><strong>Shared team outputs:</strong> [Identify collaborative work separately from individual work.]</p>
+                </div>
+                <div class="product-img-card project-placeholder" role="img" aria-label="Placeholder for role and contribution visual">
+                    <p>[Add an annotated artifact that shows your contribution.]</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- 4. Research and evidence behind design decisions -->
+        <div class="scrollPart" id="human-centred-process">
+            <div class="detail-gallery">
+                <div class="projects_inf">
+                    <h2>Human-centred design process</h2>
+                    <p><strong>User research:</strong> [Methods, participants, and key findings.]</p>
+                    <p><strong>Stakeholder engagement:</strong> [Who was involved and what you learned.]</p>
+                    <p><strong>Competitive analysis:</strong> [Relevant alternatives and opportunity areas.]</p>
+                    <p><strong>Ideation and testing:</strong> [How concepts were generated and evaluated.]</p>
+                    <p><strong>Evidence-led decision:</strong> [Connect a specific finding to a design choice.]</p>
+                </div>
+                <div class="product-img-card project-placeholder" role="img" aria-label="Placeholder for research process visual">
+                    <p>[Add research synthesis, stakeholder, or testing visual.]</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- 5. Concise, evidence-backed before and after examples -->
+        <div class="scrollPart" id="design-iteration">
+            <div class="detail-gallery">
+                <div class="projects_inf">
+                    <h2>Design iteration &amp; evolution</h2>
+                    <p><strong>Early concept:</strong> [Show the initial sketch, wireframe, or prototype and the assumption behind it.]</p>
+                    <p><strong>Feedback or finding:</strong> [What changed your understanding?]</p>
+                    <p><strong>Updated design:</strong> [Describe the change and why it better serves users.]</p>
+                    <p><strong>Before → after:</strong> [Add one concise, specific example.]</p>
+                </div>
+                <div class="product-img-card project-placeholder" role="img" aria-label="Placeholder for before and after design iterations">
+                    <p>[Add paired before-and-after sketches, wireframes, or prototype screens.]</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Prototype links above are placeholders until a working URL is supplied. -->
+        <div class="scrollPart" id="prototype">
+            <div class="projects_intro">
+                <h2>Prototype &amp; approved materials</h2>
+                <p>[Add the prototype walkthrough, interaction notes, and approved supporting links.]</p>
+                <div class="project-placeholder" role="img" aria-label="Placeholder for prototype embed or walkthrough">
+                    <p>[Add an accessible prototype embed or link preview when ready.]</p>
+                </div>
+                <div id="approved-materials"></div>
+            </div>
+        </div>
+
+        <!-- 6. Outcomes and reflection -->
+        <div class="scrollPart" id="outcomes-reflection">
+            <div class="projects_intro">
+                <h2>Outcomes &amp; reflection</h2>
+                <p><strong>Feedback and usability findings:</strong> [Add observed findings and supporting evidence.]</p>
+                <p><strong>Limitations:</strong> [Describe what remains unresolved or unvalidated.]</p>
+                <p><strong>What I learned:</strong> [Reflect on how this project developed your UX practice.]</p>
+            </div>
+        </div>
+    </main>
+</body>
+</html>

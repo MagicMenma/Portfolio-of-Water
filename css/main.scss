@@ -434,16 +434,43 @@ button:hover {
     margin-left: auto;
     margin-right: auto;
 }
-.projects_intro{
-    margin-top: 3rem;
+.projects_intro {
+    /* 从视口中心向上微调，内容较长时允许区块自然增高 */
+    --lift: clamp(24px, 4vh, 56px);
+    --intro-padding: 6rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
     text-align: center;
+    box-sizing: border-box;
+    min-height: 100vh;
+    min-height: 100svh;
+    padding-block: var(--intro-padding) calc(var(--intro-padding) + 2 * var(--lift));
 }
-.projects_intro h1 h4{
-    display: inline-block;
+
+.projects_intro > :first-child {
+    margin-top: 0;
 }
-.projects_intro p{
+
+.projects_intro > :last-child {
+    margin-bottom: 0;
+}
+
+.projects_intro p {
     width: 60%;
-    display: inline-block;
+}
+
+@media screen and (max-width: 600px) {
+    .projects_intro {
+        --lift: 2svh;
+        --intro-padding: 9rem;
+        padding-inline: 1.25rem;
+    }
+
+    .projects_intro p {
+        width: 100%;
+    }
 }
 
 .projectsList_container {
