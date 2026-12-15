@@ -207,6 +207,36 @@ body {
     transition: max-height 0.5s ease-out;
     left: auto;
 }
+.navbar-links .nav-dropdown {
+    position: relative;
+}
+
+.navbar-links .nav-dropdown > a {
+    display: block;
+}
+
+.navbar-links .dropdown-item {
+    top: 100%;
+    margin-top: 0;
+}
+
+@media (max-width: 360px) {
+    .navbar-links .nav-dropdown:not(.highlights-menu) .dropdown-item {
+        width: 10rem;
+    }
+}
+
+.highlights-menu .dropdown-item {
+    width: max-content;
+    max-width: calc(100vw - 2rem);
+    box-sizing: border-box;
+}
+
+.navbar-links .nav-dropdown:hover .dropdown-item,
+.navbar-links .nav-dropdown:focus-within .dropdown-item {
+    max-height: 24rem;
+}
+
 .dropdown-item li{
     padding: 15px;
 }
