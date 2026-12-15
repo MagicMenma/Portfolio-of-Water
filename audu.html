@@ -6,11 +6,23 @@
     <link href="css/main.css" rel="stylesheet">
     <style>
     body {
+        margin-top: 0;
         background-image: url('img/rose.png');
         background-size: 90% auto;
         background-repeat: no-repeat;
         background-attachment: fixed;
         background-position: right bottom;
+    }
+
+    /* The header already occupies space above this first carousel. */
+    .audu-hero {
+        width: min(100%, (100svh - var(--header-height, 6rem) - 44px) * 1920 / 944);
+        margin-inline: auto;
+    }
+
+    .audu-hero .carousel-track img {
+        height: auto;
+        aspect-ratio: 1920 / 944;
     }
     </style>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.0/jquery.min.js" integrity="sha512-3gJwYpMe3QewGELv8k/BX9vcqhryRdzRMxVfq6ngyWXwo03GFEzjsUm8Q7RZcHPHksttq7/GFoxjCVUjkjvPdw==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
@@ -81,7 +93,7 @@
         </div>
     </div>
     
-    <div class="scrollPart carousel-section">
+    <div class="scrollPart audu-hero">
         <section class="project-carousel" aria-label="AUDU snorkel accessory" data-autoplay>
             <div class="carousel-track">
                 <img src="img/audu/item.png" alt="AUDU snorkel accessory with a black head strap">
@@ -93,6 +105,16 @@
         </section>
     </div>
     
+    <script>
+        const auduHeader = document.querySelector('.header_section');
+        const auduHero = document.querySelector('.audu-hero');
+        function sizeAuduHero() {
+            auduHero.style.setProperty('--header-height', auduHeader.offsetHeight + 'px');
+        }
+        sizeAuduHero();
+        new ResizeObserver(sizeAuduHero).observe(auduHeader);
+    </script>
+
     <div class="porjects-gallery">
         <div class="scrollPart">
             <div class="projects_intro">

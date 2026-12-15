@@ -171,6 +171,7 @@
                     Yulian Liu ( Researcher )<br>
                     Congxi Dong ( Researcher )</p>
                 <p><strong>Time:</strong> 10 weeks (Sep - Dec 2026)</p>
+                <p><strong>Tool:</strong> Figma, Figma Make, Onshape, GPT-6.3 Astra</p>
             </div>
         </div>
         
@@ -203,8 +204,8 @@
                 <div class="projects_inf">
                     <h1>What Donors Wanted to Know</h1>
                     <p>The Foundation asked us to help grow <strong>Friends of the Foundation</strong>, its monthly giving program. We met with staff and board members, reviewed the website and three annual reports, and conducted interviews and an online survey.</p>
-                    <p>When we asked how donors wanted to hear about results, <strong>75% preferred stories</strong> and 25% preferred financial reports. We paired each project’s progress tracker with short stories so donors could follow what happened after fundraising ended.</p>
-                    <p>We also learned that monthly requests could feel like pressure. We designed <strong>four seasonal opportunities to give</strong>, each with a specific goal, such as providing winter gifts for 120 families.</p>
+                    <p>When we asked how donors wanted to hear about results, <strong>75% preferred stories</strong> and 25% preferred financial reports. </p>
+                    <p>We also learned that monthly requests could feel like pressure.</p>
                 </div>
                 <figure class="donor-survey">
                     <figcaption>Donor survey <span>28 respondents</span></figcaption>
@@ -270,9 +271,26 @@
         <div class="scrollPart">
             <div class="projects_intro">
                 <h1>Design Iteration &amp; Evolution</h1>
-                <p>We wanted to understand <strong>what made the keepsake valuable</strong> to both donors and the Foundation. Would collecting a puzzle piece each season encourage donors to follow a project’s progress, or would it make them feel obliged to give again?</p>
+                <p>As <strong>Prototype Lead</strong>, I designed and refined the interactions that connected the physical keepsake to project updates.</p>
+                <p>One of the <strong>biggest challenges</strong> I faced was defining what made the keepsake <strong>valuable</strong> to donors. Our initial concept encouraged donors to collect four seasonal puzzle pieces. However, requiring them to complete the collection before seeing their impact risked recreating the very pressure we had identified in our research.</p>
+                <p>This led me to reconsider the purpose of the keepsake. Could it remain meaningful even if someone donated only once? And how could we make returning to a project as effortless as possible?</p>
             </div>
         </div>
+
+
+        <div class="scrollPart" id="competitive-analysis">
+            <div class="detail-gallery">
+                <div class="projects_inf">
+                    <p>I took a step back to define what the keepsake could offer both donors and the Foundation. For donors, I started with a practical question. What would they use often enough to keep on their keyring?</p>
+                    <p>A trip to the grocery store offered an answer. I designed a <strong>coin-sized keychain</strong> to unlock a shopping cart when donors had no change on hand.</p>
+                    <p>For the Foundation, the challenge was staying in touch between donations. We chose to embed an <strong>NFC chip</strong> in the coin so donors could open the project page with a single tap and return to the families’ stories on their own terms.</p>
+                </div>
+                <div class="product-img-card">
+                    <img class="product-img" src="img/cfsge/seasonal-puzzle-sketch.png" alt="Donors collect one keychain piece each season, fit all four together and scan the QR code to see the year’s impact. The cycle starts again the following year." style="object-fit: contain;">
+                </div>
+            </div>
+        </div>
+
 
         <div class="scrollPart carousel-section" id="iterations">
             <section class="project-carousel" aria-label="Seasonal Giving design iterations">
@@ -288,7 +306,7 @@
                         <img src="img/cfsge/iteration-web.png" alt="The original design required an app download. In the revised design, tapping the NFC coin opens the project page directly in a mobile browser." loading="lazy">
                         <figcaption>
                             <h2>One tap replaced the app download</h2>
-                            <p>“I didn’t realize this was supposed to be an app.” In every round of usability test , at least one donor said they wouldn’t install a brand new app. We moved the experience to the web so donors could tap the NFC coin against their phone and go straight to the project.</p>
+                            <p>“I didn’t realize this was supposed to be an app.” In every round of usability testing, at least one donor said they wouldn’t install a new app. We moved the experience to the web so donors could tap the NFC coin against their phone and go straight to the project.</p>
                         </figcaption>
                     </figure>
                     <figure>
@@ -302,11 +320,24 @@
             </section>
         </div>
 
+
+        <div class="scrollPart">
+            <div class="projects_intro">
+                <h1>Prototype</h1>
+                <p>I used <strong>Figma Make</strong>, Figma’s AI prototyping tool, to quickly turn our sketches into <strong>high-fidelity, interactive prototypes</strong>. After each round of usability testing, we reviewed where donors hesitated and what they told us. I used that feedback to revise the interactions in Figma Make and prepare the next version for testing.</p>
+                <p>That quick turnaround let us test a more specific question in the next round. When donors asked for audio, for example, we added a working player and tested how long each story should be.</p>
+
+                <p>꧁༺<a href="https://magicmenma.github.io/CFSGE-Seasonal-Giving/#welcome" target="_blank" rel="noopener">Try Interactive Prototype</a>༻꧂</p>
+            </div>
+        </div>
+
+
         <div class="scrollPart">
             <div class="detail-gallery">
                 <div class="projects_inf">
-                    <h1>Prototype &amp; approved materials</h1>
-                    <p>We created a prototype of the Seasonal Giving program and tested it with donors. The Foundation approved the NFC coin keychain as the keepsake, along with a set of culturally significant objects to accompany each project.</p>
+                    <h1>Building the NFC Coin Prototype</h1>
+                    <p>I started by testing a standalone <strong>NFC chip</strong> to see how a tap could open the project page on a phone. I then measured a Canadian one-dollar coin, known as a loonie, and used <strong>Onshape</strong> to design a two-piece coin with the same <strong>26.5 mm diameter</strong>.</p>
+                    <p>I 3D-printed both halves and fitted the chip between them to make a working prototype. For the production version, we plan to integrate the chip directly into the coin during manufacturing.</p>
                 </div>
                 <div class="product-img-card">
                     <img class="product-img" src="img/cfsge/3DPrinting.jpeg" alt="intro-gallery">
@@ -373,10 +404,12 @@
         <!-- 6. Outcomes and reflection -->
         <div class="scrollPart" id="outcomes-reflection">
             <div class="projects_intro">
-                <h1>Outcomes &amp; reflection</h1>
-                <p><strong>Feedback and usability findings:</strong> [Add observed findings and supporting evidence.]</p>
-                <p><strong>Limitations:</strong> [Describe what remains unresolved or unvalidated.]</p>
-                <p><strong>What I learned:</strong> [Reflect on how this project developed your UX practice.]</p>
+                <h1>Outcomes &amp; Reflection</h1>
+                <p><strong>Feedback and usability findings</strong><br>Our survey showed that 75% of respondents preferred stories to financial reports. Yet in every round of testing, at least one donor said they wouldn’t install an app to access those stories. Moving to the web removed that step. Donors also asked for an audio option, and follow-up tests helped us settle on recordings of about 30 seconds.</p>
+                <p>We still don’t know whether donors would come back on their own. Opening a story during a test tells us little about whether someone would reach for the coin months later. I’d follow up the next season to learn whether donors kept the coin, what prompted them to revisit a story and what got in the way.</p>
+                <p><strong>Limitations</strong><br>Tapping the coin may take more guidance than scanning a QR code, especially for older donors unfamiliar with NFC. The best place to tap varies by phone, and a thick case can make the chip harder to detect. Due to the limitations of iOS, donors could open the saved story, but our web prototype’s “Favourite” feature couldn’t write a new story link to the coin in Apple devices.</p>
+                <p><strong>What I learned</strong><br>As Prototype Lead, I focused on making it easy to open a story with one tap. Some people had a more immediate concern. Could the chip track them? Was it safe to carry the coin or keep it at home?</p>
+                <p>I learned that I’d taken donors’ willingness to keep the coin for granted. Before committing to a design like this again, I’d put an early prototype in the hands of people with different levels of familiarity with NFC. I’d ask what they think the chip does before explaining it, then explore what concerns remain and whether they’d prefer another way to access the stories.</p>
             </div>
         </div>
     </main>
