@@ -5,6 +5,11 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>CFSGE Seasonal Giving Program - UX Design</title>
     <link href="css/main.css" rel="stylesheet">
+    <link href="css/cfsge-survey.css" rel="stylesheet">
+    <link href="css/cfsge-iterations.css" rel="stylesheet">
+    <link href="css/cfsge-coins.css" rel="stylesheet">
+    <script defer src="models/cfsge/coins.js"></script>
+    <script defer src="js/cfsge-coins.js"></script>
     <style>
         body {
             background-image: url('img/rose.png');
@@ -12,6 +17,10 @@
             background-repeat: no-repeat;
             background-attachment: fixed;
             background-position: right bottom;
+        }
+
+        @media (max-width: 600px) {
+            footer { box-sizing: border-box; }
         }
 
         .project-placeholder {
@@ -153,10 +162,10 @@
         <div class="scrollPart" id="intro">
             <div class="projects_intro">
                 <h1 style="margin-bottom: 5vh; color: #E97A7A; font-style: italic; font-size: 30pt;">CFSGE Seasonal Giving Program - UX Design</h1>
-                <p>During our work with the <a href="https://cfsgefoundation.ca/" target="_blank" rel="noopener"><strong>Child and Family Services of Grand Erie Foundation (CFSGE)</strong></a>, donors told us they received a thank-you but rarely heard how their gifts helped local families. Our team at Wilfrid Laurier University designed <strong>Seasonal Giving</strong>, a program that lets donors support different projects each season without committing to monthly donations. At the same time, we explored a new way to give back to donors by offering them a <strong>free NFC coin</strong> as a keepsake. A single tap of the coin against their phone opens the project page, where donors can listen to short audio stories from the families they helped.</p>
+                <p>During our work with the <a href="https://cfsgefoundation.ca/" target="_blank" rel="noopener"><strong>Child and Family Services of Grand Erie Foundation (CFSGE)</strong></a>, donors told us they received a thank-you but rarely heard how their gifts helped local families. Our team at Wilfrid Laurier University designed <strong>Seasonal Giving</strong>, a program that lets donors support different projects each season without committing to monthly donations. At the same time, we explored a new way to give back to donors by offering them a <strong>free NFC coin keychain</strong> as a keepsake. A single tap of the coin against their phone opens the project page, where donors can listen to short audio stories from the families they helped.</p>
                 <p><strong>Instructor:</strong> John E. Muñoz</p>
                 <p><strong>Team Members:</strong><br>
-                    <strong>Walter Xu ( UX Product Designer / Prototype Lead)</strong><br>
+                    <strong style="color: #E97A7A;">Walter Xu ( UX Product Design / Prototype Lead)</strong><br>
                     Si Zhang ( Project Manager )<br> 
                     Rahma Nyari ( User Research Lead )<br>
                     Yulian Liu ( Researcher )<br>
@@ -166,7 +175,7 @@
         </div>
         
 
-        <div class="scrollPart" id="final-solution" style="gap: 30px;">
+        <div class="scrollPart" id="final-solution" style="gap: 50px;">
             <img src="img/cfsge/PrototypeSample.png" alt="Seasonal Giving mobile prototype screens" style="width: 850px;">
             <div class="prototype-action">
                 <span aria-hidden="true">꧁༺</span>
@@ -189,71 +198,182 @@
         </div>
 
 
-        <!-- 3. Individual work, separated from shared team outputs -->
-        <div class="scrollPart" id="role-contributions">
-            <div class="detail-gallery">
-                <div class="projects_inf">
-                    <h2>Your role &amp; individual contributions</h2>
-                    <p><strong>My responsibilities:</strong> [List your ownership areas.]</p>
-                    <p><strong>My tasks and tools:</strong> [Name the work you personally completed and tools used.]</p>
-                    <p><strong>Key UX contributions:</strong> [Explain your most significant contribution and its effect.]</p>
-                    <p><strong>Shared team outputs:</strong> [Identify collaborative work separately from individual work.]</p>
-                </div>
-                <div class="product-img-card project-placeholder" role="img" aria-label="Placeholder for role and contribution visual">
-                    <p>[Add an annotated artifact that shows your contribution.]</p>
-                </div>
-            </div>
-        </div>
-
-        <!-- 4. Research and evidence behind design decisions -->
         <div class="scrollPart" id="human-centred-process">
+            <div class="research-layout">
+                <div class="projects_inf">
+                    <h1>What Donors Wanted to Know</h1>
+                    <p>The Foundation asked us to help grow <strong>Friends of the Foundation</strong>, its monthly giving program. We met with staff and board members, reviewed the website and three annual reports, and conducted interviews and an online survey.</p>
+                    <p>When we asked how donors wanted to hear about results, <strong>75% preferred stories</strong> and 25% preferred financial reports. We paired each project’s progress tracker with short stories so donors could follow what happened after fundraising ended.</p>
+                    <p>We also learned that monthly requests could feel like pressure. We designed <strong>four seasonal opportunities to give</strong>, each with a specific goal, such as providing winter gifts for 120 families.</p>
+                </div>
+                <figure class="donor-survey">
+                    <figcaption>Donor survey <span>28 respondents</span></figcaption>
+                    <div class="survey-finding">
+                        <div class="survey-ring">
+                            <svg viewBox="0 0 112 112" aria-hidden="true">
+                                <circle cx="56" cy="56" r="50"/>
+                                <circle class="survey-arc" cx="56" cy="56" r="50" pathLength="100" stroke-dasharray="75 100"/>
+                            </svg>
+                            <strong>75%</strong>
+                        </div>
+                        <div>
+                            <h2>Preferred stories over financial reports</h2>
+                            <blockquote>“I don’t know what’s happening… If not, then we’re going to move elsewhere.”</blockquote>
+                            <blockquote>“A paragraph or two about how the summer camp went.”</blockquote>
+                            <span class="survey-tag">A story for every project</span>
+                        </div>
+                    </div>
+                    <div class="survey-finding">
+                        <div class="survey-ring">
+                            <svg viewBox="0 0 112 112" aria-hidden="true">
+                                <circle cx="56" cy="56" r="50"/>
+                                <circle class="survey-arc" cx="56" cy="56" r="50" pathLength="100" stroke-dasharray="72 100"/>
+                            </svg>
+                            <strong>72%</strong>
+                        </div>
+                        <div>
+                            <h2>Found seasonal giving more manageable than monthly giving</h2>
+                            <blockquote>“You can’t have every single month, but three or four a year. That makes it easier for donors to relate.”</blockquote>
+                            <blockquote>“Money isn’t the problem. Being asked every month for more is.”</blockquote>
+                            <span class="survey-tag">Four giving seasons</span>
+                        </div>
+                    </div>
+                </figure>
+            </div>
+        </div>
+        <script>
+            if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+                const surveyObserver = new IntersectionObserver(entries => {
+                    for (const entry of entries) {
+                        entry.target.closest('.survey-finding').classList.toggle('in-view', entry.isIntersecting);
+                    }
+                });
+                document.querySelectorAll('.survey-ring').forEach(ring => surveyObserver.observe(ring));
+            }
+        </script>
+
+
+        <div class="scrollPart" id="competitive-analysis">
             <div class="detail-gallery">
                 <div class="projects_inf">
-                    <h2>Human-centred design process</h2>
-                    <p><strong>User research:</strong> [Methods, participants, and key findings.]</p>
-                    <p><strong>Stakeholder engagement:</strong> [Who was involved and what you learned.]</p>
-                    <p><strong>Competitive analysis:</strong> [Relevant alternatives and opportunity areas.]</p>
-                    <p><strong>Ideation and testing:</strong> [How concepts were generated and evaluated.]</p>
-                    <p><strong>Evidence-led decision:</strong> [Connect a specific finding to a design choice.]</p>
+                    <h1>What Makes a Gift Worth Keeping?</h1>
+                    <p>In one of our interviews, a participant told us that small gifts were often the first thing to catch their eye at an event. We wondered what would make someone <strong>reach for that gift again</strong> weeks later.</p>
+                    <p>Of the five examples we studied in our competitive analysis, <a href="https://waramps.ca/key-tag-service/" target="_blank" rel="noopener"><strong>The War Amps’ Key Tag Service</strong></a> stood out. The tags help people recover lost keys free of charge, whether or not they donate. We liked how a charity could introduce itself through something people carry every day.</p>
+                    <p>Our donors wanted to know how their projects turned out. Could a keepsake give them an easy way to <strong>return to a project’s story</strong>? We explored a card, a plush teddy bear and a puzzle keychain. The puzzle became the starting point for our first prototype.</p>
                 </div>
-                <div class="product-img-card project-placeholder" role="img" aria-label="Placeholder for research process visual">
-                    <p>[Add research synthesis, stakeholder, or testing visual.]</p>
+                <div class="product-img-card">
+                    <img class="product-img" src="img/cfsge/seasonal-puzzle-sketch.png" alt="Donors collect one keychain piece each season, fit all four together and scan the QR code to see the year’s impact. The cycle starts again the following year." style="object-fit: contain;">
                 </div>
             </div>
         </div>
 
-        <!-- 5. Concise, evidence-backed before and after examples -->
-        <div class="scrollPart" id="design-iteration">
-            <div class="detail-gallery">
-                <div class="projects_inf">
-                    <h2>Design iteration &amp; evolution</h2>
-                    <p><strong>Early concept:</strong> [Show the initial sketch, wireframe, or prototype and the assumption behind it.]</p>
-                    <p><strong>Feedback or finding:</strong> [What changed your understanding?]</p>
-                    <p><strong>Updated design:</strong> [Describe the change and why it better serves users.]</p>
-                    <p><strong>Before → after:</strong> [Add one concise, specific example.]</p>
-                </div>
-                <div class="product-img-card project-placeholder" role="img" aria-label="Placeholder for before and after design iterations">
-                    <p>[Add paired before-and-after sketches, wireframes, or prototype screens.]</p>
-                </div>
-            </div>
-        </div>
-
-        <!-- Prototype links above are placeholders until a working URL is supplied. -->
-        <div class="scrollPart" id="prototype">
+        <div class="scrollPart">
             <div class="projects_intro">
-                <h2>Prototype &amp; approved materials</h2>
-                <p>[Add the prototype walkthrough, interaction notes, and approved supporting links.]</p>
-                <div class="project-placeholder" role="img" aria-label="Placeholder for prototype embed or walkthrough">
-                    <p>[Add an accessible prototype embed or link preview when ready.]</p>
-                </div>
-                <div id="approved-materials"></div>
+                <h1>Design iteration &amp; evolution</h1>
+                <p>We wanted to understand <strong>what made the keepsake valuable</strong> to both donors and the Foundation. Would collecting a puzzle piece each season encourage donors to follow a project’s progress, or would it make them feel obliged to give again?</p>
             </div>
         </div>
+
+        <div class="scrollPart carousel-section" id="iterations">
+            <section class="project-carousel" aria-label="Seasonal Giving design iterations">
+                <div class="carousel-track">
+                    <figure>
+                        <img src="img/cfsge/iteration-coin.png" alt="Four seasonal puzzle pieces become a single keychain coin featuring a teddy bear holding a heart." loading="lazy">
+                        <figcaption>
+                            <h2>Four puzzle pieces became one coin</h2>
+                            <p>Donors struggled to find their own piece. Missing a season left a gap in the QR-code puzzle and added pressure to give again. With one coin, donors had a complete keepsake from their first gift.</p>
+                        </figcaption>
+                    </figure>
+                    <figure>
+                        <img src="img/cfsge/iteration-web.png" alt="The original design required an app download. In the revised design, tapping the NFC coin opens the project page directly in a mobile browser." loading="lazy">
+                        <figcaption>
+                            <h2>One tap replaced the app download</h2>
+                            <p>“I didn’t realize this was supposed to be an app.” In every round of usability test , at least one donor said they wouldn’t install a brand new app. We moved the experience to the web so donors could tap the NFC coin against their phone and go straight to the project.</p>
+                        </figcaption>
+                    </figure>
+                    <figure>
+                        <img src="img/cfsge/iteration-stories.png" alt="A timeline of packing and delivery updates becomes a family story with a photo and an audio player." loading="lazy">
+                        <figcaption>
+                            <h2>Donors could read or hear a family’s story</h2>
+                            <p>During testing, donors asked for an audio option to make the stories more accessible. Follow-up testing showed that recordings of about <strong>30 seconds</strong> worked best for listeners. CFSGE wrote the stories without using the names or personal histories of the families it supported.</p>
+                        </figcaption>
+                    </figure>
+                </div>
+            </section>
+        </div>
+
+        <div class="scrollPart">
+            <div class="detail-gallery">
+                <div class="projects_inf">
+                    <h1>Prototype &amp; approved materials</h1>
+                    <p>We created a prototype of the Seasonal Giving program and tested it with donors. The Foundation approved the NFC coin keychain as the keepsake, along with a set of culturally significant objects to accompany each project.</p>
+                </div>
+                <div class="product-img-card">
+                    <img class="product-img" src="img/cfsge/3DPrinting.jpeg" alt="intro-gallery">
+                    <p>3D Printing</p>
+                </div>
+            </div>
+        </div>
+
+        <section class="scrollPart coin-study" id="coin-design" aria-labelledby="coin-title">
+            <div class="coin-layout">
+                <figure class="coin-drawing">
+                    <svg viewBox="0 0 620 485" role="img" aria-labelledby="drawing-title drawing-desc">
+                        <title id="drawing-title">Coin dimensions in millimetres</title>
+                        <desc id="drawing-desc">Each part has a 26.50 mm diameter and is 31.50 mm tall including the eyelet. The opening is 4.00 by 3.20 mm. The rim is 0.50 mm wide. The NFC lettering spans 9.50 mm. The 0.90 mm base and 0.50 mm relief give a total thickness of 1.40 mm per part.</desc>
+                        <defs>
+                            <marker id="coin-tip" markerWidth="7" markerHeight="6" refX="6" refY="3" orient="auto-start-reverse">
+                                <path d="M0 0L7 3L0 6Z" fill="var(--coin-accent)"/>
+                            </marker>
+                        </defs>
+                        <g class="coin-lines">
+                            <path id="coin-plan-a" transform="translate(177 212) scale(9 -9)"/>
+                            <path id="coin-plan-b" transform="translate(463 212) scale(9 -9)"/>
+                            <path id="coin-section-b" transform="translate(320 450) scale(19 -19)"/>
+                        </g>
+                        <g class="coin-guides">
+                            <path d="M173 48H20 M173 331.25H20 M57.75 215V370 M296.25 215V370
+                                     M418.69 318V370 M504.19 318V370 M65 423.4H25 M65 450H25"/>
+                            <path class="coin-dim" d="M27 48V331.25 M57.75 361H296.25 M418.69 361H504.19 M33 423.4V450"/>
+                            <path class="coin-callout" d="M267 24H227L177 79 M567 62H540L521.5 111"/>
+                        </g>
+                        <g class="coin-values">
+                            <text transform="translate(18 190) rotate(-90)">31.50</text>
+                            <text x="177" y="387">Ø26.50</text>
+                            <text x="461" y="387">9.50</text>
+                            <text x="278" y="30" text-anchor="start">4.00 × 3.20</text>
+                            <text x="584" y="49" text-anchor="end">0.50 rim</text>
+                            <text x="33" y="477">1.40</text>
+                        </g>
+                    </svg>
+                    <figcaption>Dimensions in mm <span>Base <b>0.90</b> · Relief <b>0.50</b></span></figcaption>
+                </figure>
+                <div class="coin-viewer" role="group" aria-label="Interactive coin models">
+                    <div class="coin-pair">
+                        <figure class="coin-model">
+                            <canvas tabindex="0" aria-label="Rotate the CFSGE Foundation coin" aria-describedby="coin-help">Foundation coin</canvas>
+                            <figcaption>Foundation Side</figcaption>
+                        </figure>
+                        <figure class="coin-model">
+                            <canvas tabindex="0" aria-label="Rotate the NFC bear coin" aria-describedby="coin-help">NFC bear coin</canvas>
+                            <figcaption>NFC Bear Side</figcaption>
+                        </figure>
+                    </div>
+                    <div class="coin-controls" role="group" aria-label="View controls for both coins">
+                        <button type="button" data-coin="out" aria-label="Zoom out">−</button>
+                        <button type="button" data-coin="reset">Reset view</button>
+                        <button type="button" data-coin="in" aria-label="Zoom in">+</button>
+                    </div>
+                    <p id="coin-help">Drag to rotate. Scroll or pinch to zoom.<span> Use arrow keys to rotate, + or − to zoom and Home to reset.</span></p>
+                </div>
+            </div>
+            <h1>Design of NFC Coin Keychain</h1>
+        </section>
 
         <!-- 6. Outcomes and reflection -->
         <div class="scrollPart" id="outcomes-reflection">
             <div class="projects_intro">
-                <h2>Outcomes &amp; reflection</h2>
+                <h1>Outcomes &amp; reflection</h1>
                 <p><strong>Feedback and usability findings:</strong> [Add observed findings and supporting evidence.]</p>
                 <p><strong>Limitations:</strong> [Describe what remains unresolved or unvalidated.]</p>
                 <p><strong>What I learned:</strong> [Reflect on how this project developed your UX practice.]</p>
@@ -261,4 +381,22 @@
         </div>
     </main>
 </body>
+<footer>
+    <div class="scrollPart">
+        <div class="footer-nav">
+            <div class="footer-text">
+                <img src="img/footerDecoration.png" alt="rose" style="height: 40vh;">
+            </div>
+            <div class="footer-link-container">
+                <a href="about.html" target="_blank" class="nav_but">About Me</a><br>
+                <a href="https://www.linkedin.com/in/waterstudio-qiaohuixu/" target="_blank" class="nav_but">LinkedIn</a><br>
+                <a href="https://www.youtube.com/channel/UCZsWye7DXUp7lMWifJzwQ9w/" target="_blank" class="nav_but">YouTube Channel</a><br>
+                <a href="mailto:magicmenma@gmail.com" target="_blank" class="nav_but">Email</a>magicmenma@gmail.com<br>
+            </div>
+        </div>
+    </div>
+    <div class="copyright">
+        <p style="color: hwb(0 100% 0% / 0.504);padding-top: 1vh; padding-bottom: 2vh;">Copyright © 2026 QiaohuiXu All Rights Reserved - Update2.3</p>
+    </div>
+</footer>
 </html>

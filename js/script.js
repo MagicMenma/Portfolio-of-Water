@@ -1,4 +1,5 @@
-﻿$(function() {
+﻿document.addEventListener('DOMContentLoaded', () => {
+    if (!window.jQuery?.scrollify) return;
     $.scrollify({
         section : ".scrollPart",
         scrollbars: true,
@@ -75,7 +76,66 @@ function autoSlide() {
     }
 }
 
-autoSlideInterval = setInterval(autoSlide, 6000); // 初始化计时器
+document.addEventListener('DOMContentLoaded', () => {
+    if (document.getElementById('radio1')) resetAutoSlide();
+    document.querySelectorAll('.project-carousel').forEach(initProjectCarousel);
+});
+
+function initProjectCarousel(gallery) {
+    const track = gallery.querySelector('.carousel-track');
+    const slides = Array.from(track.children);
+    if (slides.length < 2) return;
+
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const dots = document.createElement('div');
+    dots.className = 'carousel-dots';
+    let current = 0;
+
+    function show(index) {
+        const next = (index + slides.length) % slides.length;
+        track.scrollTo({
+            left: next * track.clientWidth,
+            behavior: reducedMotion.matches ? 'instant' : 'smooth'
+        });
+    }
+
+    function button(label, action) {
+        const control = document.createElement('button');
+        control.type = 'button';
+        control.setAttribute('aria-label', label);
+        control.addEventListener('click', action);
+        return control;
+    }
+
+    const previous = button('Previous image', () => show(current - 1));
+    previous.className = 'nav-arrow left';
+    previous.textContent = '‹';
+    const next = button('Next image', () => show(current + 1));
+    next.className = 'nav-arrow right';
+    next.textContent = '›';
+    slides.forEach((slide, index) => {
+        const label = slide.querySelector('figcaption h2')?.textContent || slide.alt;
+        dots.append(button('Show image ' + (index + 1) + ': ' + label, () => show(index)));
+    });
+    gallery.append(previous, next, dots);
+    dots.children[0].setAttribute('aria-current', 'true');
+    track.addEventListener('scroll', () => {
+        const index = Math.round(track.scrollLeft / track.clientWidth);
+        if (index === current || !dots.children[index]) return;
+        dots.children[current].removeAttribute('aria-current');
+        current = index;
+        dots.children[current].setAttribute('aria-current', 'true');
+    });
+
+    if (gallery.hasAttribute('data-autoplay') && !reducedMotion.matches) {
+        const timer = setInterval(() => {
+            if (!document.hidden && !gallery.matches(':hover, :focus-within')) show(current + 1);
+        }, 6000);
+        const stop = () => clearInterval(timer);
+        gallery.addEventListener('pointerdown', stop, { once: true });
+        gallery.addEventListener('focusin', stop, { once: true });
+    }
+}
 
 function changeSlide(direction) {
     const totalSlides = 5; // 总共的图片数量

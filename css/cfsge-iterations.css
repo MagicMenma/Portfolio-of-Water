@@ -1,0 +1,55 @@
+#iterations {
+    padding-block: 7.5rem 2rem;
+}
+
+#iterations figure {
+    flex: 0 0 100%;
+    min-width: 0;
+    scroll-snap-align: start;
+    margin: 0;
+    text-align: center;
+}
+
+#iterations img {
+    display: block;
+    width: 82%;
+    height: clamp(12rem, 46svh, 34rem);
+    margin: auto;
+    scroll-snap-align: none;
+}
+
+#iterations figcaption {
+    width: min(82%, 46rem);
+    margin: 1.5rem auto .75rem;
+    color: #2f2f2f;
+    font-family: "Century Gothic", Arial, sans-serif;
+    user-select: text;
+}
+
+#iterations h2 {
+    margin: 0 0 .65rem;
+    font-size: clamp(1.5rem, 2.35vw, 2.2rem);
+    line-height: 1.15;
+    text-wrap: balance;
+}
+
+#iterations p {
+    margin: auto;
+    width: 100%;
+    line-height: 1.55;
+    text-wrap: pretty;
+}
+
+#iterations small {
+    display: block;
+    margin-top: .75rem;
+    font-weight: bold;
+    color: #934040;
+}
+
+@media (max-width: 760px) {
+    #iterations { padding-block: 11rem 1rem; }
+    #iterations img { width: 96%; height: min(48vw, 35svh); }
+    #iterations figcaption { width: 90%; margin-top: 1rem; }
+    #iterations p { text-align: left; }
+}
