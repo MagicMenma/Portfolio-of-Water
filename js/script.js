@@ -1,4 +1,5 @@
 ﻿document.addEventListener('DOMContentLoaded', () => {
+    initMobileMenu();
     if (!window.jQuery?.scrollify) return;
     $.scrollify({
         section : ".scrollPart",
@@ -6,6 +7,81 @@
         setHeights: false,
     });
 });
+
+function initMobileMenu() {
+    const header = document.querySelector('.header_section');
+    const links = header?.querySelector('.navbar-links .overlay-content');
+    if (!links?.querySelector('.highlights-menu') || !window.HTMLDialogElement) return;
+
+    const mobile = window.matchMedia('(max-width: 900px)');
+    const bar = header.querySelector('.container-fluid');
+    const trigger = document.createElement('button');
+    trigger.type = 'button';
+    trigger.className = 'menu-icon';
+    trigger.setAttribute('aria-label', 'Open menu');
+    trigger.setAttribute('aria-haspopup', 'dialog');
+    trigger.setAttribute('aria-controls', 'mobile-menu');
+    trigger.setAttribute('aria-expanded', 'false');
+
+    const menu = document.createElement('dialog');
+    menu.id = 'mobile-menu';
+    menu.setAttribute('aria-label', 'Site menu');
+    menu.innerHTML = `
+        <div class="mobile-bar">
+            <button type="button" class="menu-icon" aria-label="Close menu" autofocus></button>
+        </div>
+        <nav aria-label="Main"></nav>
+        <div class="menu-signature" aria-hidden="true">
+            <img src="img/1_2.png" alt="" width="1887" height="1385">
+        </div>`;
+    menu.querySelector('.mobile-bar').prepend(bar.querySelector('.navbar-brand-item').cloneNode(true));
+
+    // Use the existing links so both menus follow the same order and destinations.
+    const nav = menu.querySelector('nav');
+    for (const item of links.children) {
+        const label = item.querySelector('a') || item;
+        const title = label.textContent.replace('▾', '').trim().toLowerCase();
+        if (item.matches('a')) {
+            const link = item.cloneNode(false);
+            link.textContent = title;
+            nav.append(link);
+        } else {
+            const group = document.createElement('details');
+            group.name = 'mobile-sections';
+            const summary = document.createElement('summary');
+            summary.textContent = title;
+            const list = item.querySelector('ul').cloneNode(true);
+            list.removeAttribute('class');
+            group.append(summary, list);
+            nav.append(group);
+        }
+    }
+
+    bar.append(trigger);
+    document.body.append(menu);
+    header.classList.add('has-mobile-menu');
+    trigger.addEventListener('click', () => {
+        menu.showModal();
+        menu.scrollTop = 0;
+        trigger.setAttribute('aria-expanded', 'true');
+        document.documentElement.classList.add('menu-open');
+    });
+    // Keep gestures inside the dialog. Re-enabling Scrollify would snap to a section.
+    for (const type of ['wheel', 'touchstart', 'touchmove', 'touchend', 'keydown']) {
+        menu.addEventListener(type, event => event.stopPropagation());
+    }
+    menu.addEventListener('click', event => {
+        if (event.target.closest('button, a') || event.clientY > menu.getBoundingClientRect().bottom) {
+            menu.close();
+        }
+    });
+    menu.addEventListener('close', () => {
+        trigger.setAttribute('aria-expanded', 'false');
+        document.documentElement.classList.remove('menu-open');
+        menu.querySelectorAll('details').forEach(group => group.open = false);
+    });
+    mobile.addEventListener('change', () => menu.close());
+}
 
 window.addEventListener('scroll', function() {
     if (window.scrollY + window.innerHeight >= document.documentElement.scrollHeight) {

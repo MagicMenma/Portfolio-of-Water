@@ -1537,6 +1537,11 @@ footer {
         margin: 8vh 0;
     }
 
+    .button-container,
+    footer {
+        box-sizing: border-box;
+    }
+
     .button-item {
         min-height: 28vh;
         margin: 0.5rem 0;
@@ -1629,5 +1634,202 @@ footer {
         display: flex;
         flex-direction: column;
         gap: 15px; /* 增加链接之间的间距，防止误触 */
+    }
+}
+
+/* Mobile navigation. Keep the original links available until JS has built the menu. */
+.menu-icon {
+    display: none;
+}
+
+html.menu-open {
+    overflow: hidden;
+}
+
+@media (max-width: 900px) {
+    body:has(.has-mobile-menu) {
+        margin-top: 0;
+    }
+
+    .has-mobile-menu {
+        padding: 0;
+        z-index: 100;
+    }
+
+    .has-mobile-menu .container-fluid {
+        background: #F1E7D9;
+    }
+
+    .has-mobile-menu .navbar-subtitle,
+    .has-mobile-menu .navbar-links,
+    .has-mobile-menu .navbar-brand-item-icon,
+    .mobile-bar .navbar-brand-item-icon,
+    .has-mobile-menu .navbar-brand a::after {
+        display: none;
+    }
+
+    .has-mobile-menu .navbar-brand a:hover > .navbar-brand-item-text {
+        opacity: 1;
+    }
+
+    .has-mobile-menu .container-fluid,
+    .mobile-bar {
+        display: flex;
+        flex-wrap: nowrap;
+        align-items: center;
+        justify-content: space-between;
+        padding: 0.375rem max(0.75rem, env(safe-area-inset-right)) 0.375rem max(0.75rem, env(safe-area-inset-left));
+    }
+
+    .has-mobile-menu .navbar-brand-item span,
+    .mobile-bar .navbar-brand-item span {
+        font: 500 1.35rem/1.3 "Playfair Display", Cambria, Georgia, serif;
+        margin: 0;
+    }
+
+    button.menu-icon {
+        display: block;
+        flex: none;
+        width: 46px;
+        height: 46px;
+        margin: 0;
+        padding: 0;
+        border: 0;
+        background: transparent url("../img/menu-wm.svg") center / 34px auto no-repeat;
+        cursor: pointer;
+    }
+
+    .mobile-bar button.menu-icon {
+        background-image: url("../img/menu-close.svg");
+        background-size: 27px;
+    }
+
+    #mobile-menu {
+        position: fixed;
+        inset: 0 0 auto;
+        box-sizing: border-box;
+        width: 100%;
+        max-width: none;
+        max-height: 100dvh;
+        overflow-y: auto;
+        overscroll-behavior: contain;
+        margin: 0;
+        padding: 0 0 max(2rem, env(safe-area-inset-bottom));
+        border: 0;
+        color: #2F2F2F;
+        background: #F1E7D9;
+    }
+
+    #mobile-menu::backdrop {
+        background: rgb(44 29 23 / 32%);
+    }
+
+    .mobile-bar {
+        position: sticky;
+        top: 0;
+        z-index: 1;
+        background: inherit;
+    }
+
+    #mobile-menu nav {
+        margin: 0.5rem auto 0;
+        width: min(90%, 30rem);
+        text-align: center;
+    }
+
+    #mobile-menu nav > * + * {
+        border-top: 1px solid #D9C7B5;
+    }
+
+    #mobile-menu nav > a,
+    #mobile-menu summary {
+        display: block;
+        padding: 0.9rem 0;
+        font: 1.5rem/1.35 "Playfair Display", Cambria, Georgia, serif;
+        text-transform: capitalize;
+        cursor: pointer;
+        list-style: none;
+    }
+
+    #mobile-menu summary::-webkit-details-marker {
+        display: none;
+    }
+
+    #mobile-menu summary::after {
+        content: "";
+        position: absolute;
+        margin: 0.56em 0 0 0.5em;
+        width: 0.28em;
+        height: 0.28em;
+        border: solid #A94646;
+        border-width: 0 1.5px 1.5px 0;
+        transform: rotate(45deg);
+    }
+
+    #mobile-menu details[open] summary::after {
+        transform: rotate(225deg);
+    }
+
+    #mobile-menu ul {
+        padding: 0 0 0.75rem;
+        margin: 0;
+    }
+
+    #mobile-menu li {
+        margin: 0;
+    }
+
+    #mobile-menu li a {
+        display: block;
+        padding: 0.75rem;
+        line-height: 1.4;
+    }
+
+    #mobile-menu a:hover,
+    #mobile-menu details[open] summary {
+        background: transparent;
+        color: #A13D3D;
+    }
+
+    .menu-signature {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.35rem;
+        margin-top: 2.25rem;
+    }
+
+    .menu-signature img {
+        width: 4.8rem;
+        height: auto;
+    }
+
+    .menu-signature::before,
+    .menu-signature::after {
+        content: "";
+        width: min(21vw, 6rem);
+        height: 2rem;
+        background: url("../img/menu-sprig.svg") center / contain no-repeat;
+    }
+
+    .menu-signature::after {
+        transform: scaleX(-1);
+    }
+}
+
+@media (min-width: 601px) and (max-width: 900px) {
+    .mobile-bar {
+        margin-inline: 5%;
+    }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    #mobile-menu[open] nav,
+    #mobile-menu[open] .menu-signature {
+        animation: menu-reveal 200ms ease-out;
+    }
+
+    @keyframes menu-reveal {
+        from { opacity: 0; transform: translateY(-0.5rem); }
     }
 }
